@@ -10,6 +10,14 @@ metadata:
   name: stackrox-central-services
 spec:
   central:
+    db:
+      resources:
+        limits:
+          cpu: '2'
+          memory: 4Gi
+        requests:
+          cpu: '2'
+          memory: 4Gi
     exposure:
       loadBalancer:
         enabled: false
@@ -23,6 +31,28 @@ spec:
         claimName: stackrox-db
   egress:
     connectivityPolicy: Online
+  scannerV4:
+    db:
+      persistence:
+        persistentVolumeClaim:
+          claimName: scanner-v4-db
+    indexer:
+      scaling:
+        autoScaling: Enabled
+        maxReplicas: 5
+        minReplicas: 2
+        replicas: 3
+    matcher:
+      resources:
+        limits:
+          cpu: 4
+          memory: 10Gi
+      scaling:
+        autoScaling: Enabled
+        maxReplicas: 5
+        minReplicas: 2
+        replicas: 3
+    scannerComponent: Enabled
   scanner:
     analyzer:
       scaling:
@@ -30,4 +60,4 @@ spec:
         maxReplicas: 5
         minReplicas: 2
         replicas: 2
-    scannerComponent: Enabled
+    scannerComponent: Disabled

@@ -13,7 +13,7 @@ spec:
   complianceType: musthave
   upgradeApproval: Automatic
   operatorGroup:
-    name: openshift-compliance-lhjg7
+    name: openshift-compliance-7wv9r
     namespace: openshift-compliance
     targetNamespaces:
       - openshift-compliance

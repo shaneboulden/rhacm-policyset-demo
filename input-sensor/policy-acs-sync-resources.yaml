@@ -11,9 +11,10 @@ spec:
   centralEndpoint: |
     {{ fromSecret "stackrox" "sensor-tls" "acs-host" | base64dec }}
   admissionControl:
-    listenOnCreates: false
+    contactImageScanners: ScanIfMissing
+    listenOnCreates: true
     listenOnEvents: true
-    listenOnUpdates: false
+    listenOnUpdates: true
   scanner:
     scannerComponent: Disabled
   perNode:
